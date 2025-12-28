@@ -1,0 +1,48 @@
+﻿<Window x:Class="PetCare_App.AddPetWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Add New Pet" 
+        Width="350" 
+        SizeToContent="Height" 
+        WindowStartupLocation="CenterScreen" 
+        ResizeMode="NoResize"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        Background="#FFF8E1">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,0,10">
+        <StackPanel Margin="20">
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20">
+                <materialDesign:PackIcon Kind="Paw" Width="30" Height="30" Foreground="Purple" VerticalAlignment="Center"/>
+                <TextBlock Text="New Pet Profile" FontSize="20" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <TextBox x:Name="NameBox" 
+                     materialDesign:HintAssist.Hint="Pet Name" 
+                     Style="{StaticResource MaterialDesignFloatingHintTextBox}" 
+                     Margin="0,5,0,15"/>
+
+            <TextBox x:Name="SpeciesBox" 
+                     materialDesign:HintAssist.Hint="Species (e.g. Dog, Cat)" 
+                     Style="{StaticResource MaterialDesignFloatingHintTextBox}" 
+                     Margin="0,5,0,15"/>
+
+            <TextBox x:Name="BreedBox" 
+                     materialDesign:HintAssist.Hint="Breed" 
+                     Style="{StaticResource MaterialDesignFloatingHintTextBox}" 
+                     Margin="0,5,0,15"/>
+
+            <DatePicker x:Name="BirthdayPicker" 
+                        materialDesign:HintAssist.Hint="Birthday" 
+                        Style="{StaticResource MaterialDesignFloatingHintDatePicker}" 
+                        Margin="0,5,0,25"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Cancel" IsCancel="True" Style="{StaticResource MaterialDesignFlatButton}" Margin="0,0,10,0"/>
+                <Button Content="Save Pet" Click="SaveButton_Click" Style="{StaticResource MaterialDesignRaisedButton}"/>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</Window>

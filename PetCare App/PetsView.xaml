@@ -1,0 +1,90 @@
+﻿<UserControl x:Class="PetCare_App.PetsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             Background="Transparent" TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="20,20,20,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Text="My Pets" FontSize="28" FontWeight="Bold" VerticalAlignment="Center"/>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+
+                <Button Style="{StaticResource MaterialDesignOutlinedButton}" 
+                        Margin="0,0,15,0" 
+                        Click="OpenGuide_Click"
+                        ToolTip="Food Safety Guide">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="BookOpenVariant" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Food Guide"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Style="{StaticResource MaterialDesignFloatingActionMiniButton}"
+                        ToolTip="Add a new pet"
+                        Click="AddPetButton_Click">
+                    <materialDesign:PackIcon Kind="Plus" Width="24" Height="24"/>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1">
+            <ItemsControl x:Name="PetsListControl">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Margin="20"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <materialDesign:Card Width="200" Margin="10" UniformCornerRadius="10" materialDesign:ShadowAssist.ShadowDepth="Depth2">
+                            <Grid>
+                                <Button Style="{StaticResource MaterialDesignFlatButton}" 
+                                        Padding="0" Height="Auto" 
+                                        Click="OpenPetDetails_Click" 
+                                        Tag="{Binding Id}">
+
+                                    <StackPanel Width="200">
+                                        <Border Height="140" Background="#EEEEEE">
+                                            <materialDesign:PackIcon Kind="Paw" Width="50" Height="50" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Gray"/>
+                                        </Border>
+
+                                        <StackPanel Margin="15">
+                                            <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="18"/>
+                                            <TextBlock Text="{Binding Species}" Foreground="Gray" Margin="0,5,0,0"/>
+                                            <TextBlock Text="{Binding Breed}" Foreground="LightGray" FontSize="12"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button Style="{StaticResource MaterialDesignIconButton}"
+                                        HorizontalAlignment="Right" VerticalAlignment="Top"
+                                        Margin="5"
+                                        ToolTip="Delete this pet"
+                                        Click="DeletePet_Click"
+                                        Tag="{Binding Id}">
+                                    <materialDesign:PackIcon Kind="TrashCan" Foreground="Red" Width="20" Height="20"/>
+                                </Button>
+                            </Grid>
+                        </materialDesign:Card>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

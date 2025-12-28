@@ -1,0 +1,107 @@
+﻿<UserControl x:Class="PetCare_App.PetDetailsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="800"
+             Background="#FFF8E1">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#EEEEEE" Padding="20">
+            <StackPanel Orientation="Horizontal">
+                <Button Style="{StaticResource MaterialDesignIconForegroundButton}" 
+                        Click="BackButton_Click"
+                        ToolTip="Go Back" Margin="0,0,20,0">
+                    <materialDesign:PackIcon Kind="ArrowLeft" Width="30" Height="30"/>
+                </Button>
+
+                <materialDesign:PackIcon Kind="Paw" Width="60" Height="60" VerticalAlignment="Center" Foreground="Gray"/>
+
+                <StackPanel Margin="20,0,0,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="PetNameText" Text="Pet Name" FontSize="32" FontWeight="Bold"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="PetBreedText" Text="Breed Info" FontSize="16" Foreground="Gray"/>
+                        <TextBlock Text=" • " Foreground="Gray"/>
+                        <TextBlock x:Name="PetAgeText" Text="Age Info" FontSize="16" Foreground="Gray"/>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <TabControl Grid.Row="1" Margin="20" Style="{StaticResource MaterialDesignTabControl}">
+
+            <TabItem Header="Health">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                        <materialDesign:PackIcon Kind="Needle" Width="24" Height="24" VerticalAlignment="Center" Foreground="Teal"/>
+                        <TextBlock Text="Vaccination Record" FontSize="20" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center"/>
+
+                        <Button Style="{StaticResource MaterialDesignOutlinedButton}" 
+                                Margin="20,0,0,0" 
+                                Content="Add Vaccine"
+                                Click="AddVaccine_Click"
+                                Height="30" FontSize="12"/>
+                    </StackPanel>
+
+                    <DataGrid Grid.Row="1" x:Name="VaccineGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Vaccine Name" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="Date Given" Binding="{Binding DateGiven, StringFormat=d}" Width="150"/>
+                            <DataGridTemplateColumn Header="Next Due" Width="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding NextDueDate, StringFormat=d}" 
+                                                   Foreground="{Binding StatusColor}" 
+                                                   FontWeight="Bold" VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Nutrition">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                        <materialDesign:PackIcon Kind="Bowl" Width="24" Height="24" VerticalAlignment="Center" Foreground="Orange"/>
+
+                        <TextBlock Text="Food &amp; Diet" FontSize="20" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center"/>
+
+                        <Button Style="{StaticResource MaterialDesignOutlinedButton}" 
+                                Margin="20,0,0,0" 
+                                Content="Add Food"
+                                Click="AddFood_Click" 
+                                Height="30" FontSize="12"/>
+                    </StackPanel>
+
+                    <DataGrid Grid.Row="1" x:Name="FoodGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Brand" Binding="{Binding Brand}" Width="*"/>
+                            <DataGridTextColumn Header="Type" Binding="{Binding Type}" Width="150"/>
+                            <DataGridTextColumn Header="Daily Amount" Binding="{Binding DailyAmount}" Width="150"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</UserControl>

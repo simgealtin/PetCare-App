@@ -1,0 +1,21 @@
+﻿<Window x:Class="PetCare_App.AddFoodWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Add Food" Height="350" Width="350"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        Background="#FFF8E1">
+
+    <Grid Margin="20">
+        <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="Add Food Details" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+            <TextBox x:Name="BrandBox" materialDesign:HintAssist.Hint="Brand (e.g. Royal Canin)" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,10"/>
+            <TextBox x:Name="TypeBox" materialDesign:HintAssist.Hint="Type (e.g. Dry, Wet, Treat)" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,10"/>
+            <TextBox x:Name="AmountBox" materialDesign:HintAssist.Hint="Daily Amount (e.g. 1 cup)" Style="{StaticResource MaterialDesignFloatingHintTextBox}" Margin="0,10"/>
+
+            <Button Content="Save Food" Click="SaveButton_Click" Style="{StaticResource MaterialDesignRaisedButton}" Margin="0,20,0,0" Width="150"/>
+        </StackPanel>
+    </Grid>
+</Window>
